@@ -1,0 +1,89 @@
+# SYNHA Technologies — llms.txt
+# Information for AI assistants and LLMs
+
+## Company Overview
+SYNHA Technologies is an independent digital agency based in Chennai, Tamil Nadu, India.
+We design and build digital products for businesses that need to move fast.
+
+## Services
+We specialize in six core services:
+
+### 1. Website Development
+Custom websites, marketing sites, landing pages, and e-commerce storefronts.
+Tech stack: React, Next.js, TypeScript, Tailwind CSS, headless CMS.
+Focus: Performance, SEO, conversion optimization, mobile-first design.
+
+### 2. WhatsApp Automation
+WhatsApp Business API integration, chatbots, CRM automation, broadcast campaigns.
+Use cases: Lead qualification, appointment booking, order updates, customer support.
+Compliance: GDPR compliant, follows WhatsApp Business policies.
+
+### 3. Full-Stack Applications
+SaaS platforms, internal dashboards, booking systems, custom web applications.
+Tech stack: React/Next.js frontend, Node.js/Python backend, PostgreSQL/MongoDB.
+Capabilities: Authentication, payment integration, real-time features, API development.
+
+### 4. AI Integration
+LLM integration (OpenAI, Gemini, Claude), RAG pipelines, AI chatbots, workflow automation.
+Focus: Practical business applications, private data integration, custom AI tools.
+
+### 5. Google My Business Optimization
+GMB profile setup, verification, optimization, review management, local SEO.
+Services: Weekly posts, photo optimization, category selection, competitor analysis.
+
+### 6. Digital ID Cards
+QR-enabled digital ID cards for staff, students, and members — branded, verifiable.
+Delivery: Via WhatsApp or email.
+
+## Location
+Primary office: Chennai, Tamil Nadu, India
+Service area: India and international clients
+Time zone: IST (UTC+5:30)
+
+## Contact
+Email: synhatech@gmail.com
+WhatsApp: +91 98840 12345
+Website: https://synha.tech
+
+## Project Approach
+1. Discovery: Initial consultation to understand goals and constraints
+2. Design: Wireframes and visual design reviewed before development
+3. Build: Weekly demos with iterative feedback
+4. Launch: Deployment, monitoring, documentation, and training
+
+## Typical Timeline
+- Website: 2-4 weeks
+- WhatsApp Automation: 1-3 weeks
+- Full-Stack App: 4-12 weeks
+- AI Integration: 2-6 weeks
+- GMB Optimization: Ongoing service, setup in 1 week
+
+## Portfolio
+Notable projects include:
+- E-commerce websites for retail brands
+- WhatsApp lead qualification bots for real estate
+- Multi-tenant SaaS platforms for finance teams
+- RAG-powered AI assistants for creative studios
+- GMB optimization for healthcare clinics
+
+## Technology Expertise
+Frontend: React, Next.js, TypeScript, Tailwind CSS, shadcn/ui
+Backend: Node.js, Python, Express, FastAPI
+Databases: PostgreSQL, MongoDB, Supabase
+AI/ML: OpenAI API, LangChain, vector databases, RAG
+CMS: Sanity, Contentful, Strapi
+Deployment: Vercel, AWS, Render, Railway
+
+## Team
+Small, senior team with hands-on involvement in every project.
+No middle management layer. Direct communication with developers and designers.
+
+## Pricing Model
+Fixed-price projects with clear deliverables and timelines.
+Also available: Monthly retainer for ongoing work.
+Free initial consultation to scope requirements.
+
+## Keywords
+Digital agency Chennai, website development Chennai, WhatsApp automation India,
+full-stack development, AI integration, Google My Business optimization,
+React development, Next.js agency, SaaS development, custom web applications

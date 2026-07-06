@@ -1,0 +1,536 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 6%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 6%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 6%;
+
+    --primary: 0 0% 6%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 6%;
+
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Accent: desaturated orange — decorative use only.
+       For AA-compliant accent text use --accent-text (darkened to 4.5:1). */
+    --accent: 16 80% 52%;
+    --accent-text: 16 80% 32%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 16 100% 32%;
+
+    --radius: 0rem;
+
+    --hover-bg: 0 0% 95%;
+    --separator: 0 0% 88%;
+
+    --header-height: 80px;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 6%;
+    --sidebar-primary: 16 100% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 94%;
+    --sidebar-accent-foreground: 0 0% 6%;
+    --sidebar-border: 0 0% 88%;
+    --sidebar-ring: 16 100% 32%;
+  }
+
+  .dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 6%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 16 80% 57%;
+    --accent-text: 16 80% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 16 100% 55%;
+
+    --hover-bg: 0 0% 10%;
+    --separator: 0 0% 16%;
+
+    --header-height: 96px;
+
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 16 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 16 100% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .container-wide {
+    @apply mx-auto px-6 md:px-12 lg:px-20 xl:px-32;
+    max-width: 1600px;
+  }
+
+  .text-display {
+    @apply text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .text-headline {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  .text-label {
+    @apply text-xs md:text-sm uppercase tracking-widest text-muted-foreground;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Skip-to-content link — visible on focus only */
+  .skip-link {
+    @apply absolute left-4 top-4 z-[9999] px-4 py-2 bg-foreground text-background text-sm font-mono uppercase tracking-widest;
+    transform: translateY(-200%);
+    transition: transform 0.2s ease;
+  }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .hover-highlight {
+    @apply transition-colors duration-300;
+  }
+
+  .hover-highlight:hover {
+    color: hsl(var(--accent));
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px bg-current origin-left scale-x-0 transition-transform duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply scale-x-100;
+  }
+
+  .image-reveal {
+    @apply overflow-hidden;
+  }
+
+  .image-reveal img {
+    @apply transition-transform duration-700 ease-out;
+  }
+
+  .image-reveal:hover img {
+    @apply scale-105;
+  }
+
+  .accent-dot::before {
+    content: '';
+    @apply inline-block w-2 h-2 mr-3 rounded-full align-middle;
+    background-color: hsl(var(--accent));
+  }
+}
+
+@layer utilities {
+  .animate-fade-in { animation: fade-in 0.6s ease-out forwards; }
+  .animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
+  .animate-page-in { animation: page-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .animate-slide-in-right { animation: slide-in-right 0.5s ease-out forwards; }
+  .animate-marquee { animation: marquee 30s linear infinite; }
+
+  /* Pause marquee on hover/focus-within for accessibility (WCAG 2.2.2) */
+  .marquee-track:hover .animate-marquee,
+  .marquee-track:focus-within .animate-marquee {
+    animation-play-state: paused;
+  }
+
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in-right {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* ── Grain / noise overlay — fixed, pointer-events-none, GPU-safe ─────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.032;
+}
+
+/* ── Scroll-reveal — always visible; animation is progressive enhancement ──── */
+/* Content is NEVER hidden by CSS. JS adds is-visible only to elements that
+   started below the viewport, triggering an entrance animation on scroll.
+   Elements in the initial viewport and headless/SSR renderers always see
+   content at full opacity. */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.is-visible {
+    animation: reveal-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .reveal-delay-1.is-visible { animation-delay: 0.08s; }
+  .reveal-delay-2.is-visible { animation-delay: 0.16s; }
+  .reveal-delay-3.is-visible { animation-delay: 0.24s; }
+  .reveal-delay-4.is-visible { animation-delay: 0.32s; }
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Spring-physics button interactions ────────────────────────────────────── */
+/* Subtle 3px radius on sharp-cornered interactive elements */
+.btn-spring,
+button[aria-pressed],
+.border-separator.px-4.py-2 {
+  border-radius: 3px;
+}
+
+.btn-spring {
+  transition: background-color 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+              color 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+              border-color 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+              transform 0.15s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.btn-spring:hover  { transform: translateY(-1px); }
+.btn-spring:active { transform: scale(0.97) translateY(0); }
+
+/* ── Hero mesh gradient (outside @layer so nothing overrides width/height) ── */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-orb-1 {
+  width: 90vw;
+  height: 90vw;
+  max-width: 700px;
+  max-height: 700px;
+  background: radial-gradient(circle at center, hsl(16 80% 58% / 0.48) 0%, hsl(16 80% 55% / 0.15) 45%, transparent 70%);
+  filter: blur(60px);
+  top: -20%;
+  right: -10%;
+  animation: orb-drift-1 28s ease-in-out infinite;
+}
+
+.dark .hero-orb-1 {
+  background: radial-gradient(circle at center, hsl(16 80% 60% / 0.38) 0%, hsl(16 80% 55% / 0.12) 45%, transparent 70%);
+}
+
+.hero-orb-2 {
+  width: 70vw;
+  height: 70vw;
+  max-width: 500px;
+  max-height: 500px;
+  background: radial-gradient(circle at center, hsl(16 55% 70% / 0.26) 0%, transparent 70%);
+  filter: blur(80px);
+  bottom: -15%;
+  left: -5%;
+  animation: orb-drift-2 35s ease-in-out infinite;
+}
+
+.dark .hero-orb-2 {
+  background: radial-gradient(circle at center, hsl(16 50% 45% / 0.22) 0%, transparent 70%);
+}
+
+.hero-orb-3 {
+  width: 55vw;
+  height: 55vw;
+  max-width: 400px;
+  max-height: 400px;
+  background: radial-gradient(circle at center, hsl(16 80% 55% / 0.14) 0%, transparent 70%);
+  filter: blur(50px);
+  top: 30%;
+  left: 40%;
+  animation: orb-drift-3 22s ease-in-out infinite;
+}
+
+.hero-orb-4 {
+  width: 40vw;
+  height: 40vw;
+  max-width: 320px;
+  max-height: 320px;
+  background: radial-gradient(circle at center, hsl(30 90% 60% / 0.20) 0%, transparent 70%);
+  filter: blur(45px);
+  top: 55%;
+  right: 8%;
+  animation: orb-drift-4 26s ease-in-out infinite;
+}
+
+.dark .hero-orb-4 {
+  background: radial-gradient(circle at center, hsl(30 90% 60% / 0.16) 0%, transparent 70%);
+}
+
+.hero-orb-5 {
+  width: 30vw;
+  height: 30vw;
+  max-width: 260px;
+  max-height: 260px;
+  background: radial-gradient(circle at center, hsl(16 90% 65% / 0.22) 0%, transparent 70%);
+  filter: blur(40px);
+  top: 8%;
+  left: 15%;
+  animation: orb-drift-5 18s ease-in-out infinite;
+}
+
+.dark .hero-orb-5 {
+  background: radial-gradient(circle at center, hsl(16 90% 65% / 0.18) 0%, transparent 70%);
+}
+
+@keyframes orb-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  30%       { transform: translate(-4%, 6%) scale(1.04); }
+  65%       { transform: translate(3%, -4%) scale(0.97); }
+}
+
+@keyframes orb-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(6%, -5%) scale(1.06); }
+  70%       { transform: translate(-3%, 4%) scale(0.96); }
+}
+
+@keyframes orb-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(-7%, 8%) scale(1.08); }
+}
+
+@keyframes orb-drift-4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  35%       { transform: translate(5%, 5%) scale(0.94); }
+  75%       { transform: translate(-6%, -3%) scale(1.05); }
+}
+
+@keyframes orb-drift-5 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  45%       { transform: translate(-5%, -6%) scale(1.1); }
+}
+
+/* ── Tech grid overlay — faint scrolling graph-paper lines behind the orbs ── */
+.hero-grid {
+  position: absolute;
+  inset: -10%;
+  background-image:
+    linear-gradient(hsl(var(--foreground) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--foreground) / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: grid-drift 40s linear infinite;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+}
+
+.dark .hero-grid {
+  background-image:
+    linear-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--foreground) / 0.08) 1px, transparent 1px);
+}
+
+@keyframes grid-drift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 48px 48px; }
+}
+
+/* ── Floating particles — small twinkling dots for extra depth ── */
+.hero-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: hsl(var(--accent) / 0.6);
+  pointer-events: none;
+  animation: particle-float 8s ease-in-out infinite, particle-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes particle-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-24px); }
+}
+
+@keyframes particle-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 0.9; }
+}
+
+/* ── Service icon layer — outline icons drifting behind the hero copy ── */
+.hero-icon {
+  position: absolute;
+  color: hsl(var(--foreground) / 0.5);
+  pointer-events: none;
+}
+
+.hero-icon svg {
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  opacity: 0.15;
+}
+
+.hero-icon.accent {
+  color: hsl(var(--accent));
+}
+
+.hero-icon.accent svg {
+  opacity: 0.3;
+}
+
+.dark .hero-icon svg {
+  opacity: 0.22;
+}
+
+.dark .hero-icon.accent svg {
+  opacity: 0.4;
+}
+
+.hero-icon.f1  { animation: icon-drift-1 9s ease-in-out infinite; }
+.hero-icon.f2  { animation: icon-drift-2 11s ease-in-out infinite; }
+.hero-icon.f3  { animation: icon-drift-3 13s ease-in-out infinite; }
+.hero-icon.f4  { animation: icon-drift-4 10s ease-in-out infinite; }
+.hero-icon.f5  { animation: icon-drift-5 14s ease-in-out infinite; }
+.hero-icon.f6  { animation: icon-drift-6 12s ease-in-out infinite; }
+.hero-icon.f7  { animation: icon-drift-1 15s ease-in-out infinite; animation-delay: -3s; }
+.hero-icon.f8  { animation: icon-drift-2 10s ease-in-out infinite; animation-delay: -5s; }
+.hero-icon.f9  { animation: icon-drift-3 12.5s ease-in-out infinite; animation-delay: -2s; }
+.hero-icon.f10 { animation: icon-drift-4 9.5s ease-in-out infinite; animation-delay: -4s; }
+.hero-icon.f11 { animation: icon-drift-5 13.5s ease-in-out infinite; animation-delay: -6s; }
+.hero-icon.f12 { animation: icon-drift-6 11s ease-in-out infinite; animation-delay: -1.5s; }
+.hero-icon.f13 { animation: icon-drift-1 16s ease-in-out infinite; animation-delay: -7s; }
+.hero-icon.f14 { animation: icon-drift-2 14.5s ease-in-out infinite; animation-delay: -3.5s; }
+
+@keyframes icon-drift-1 { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(10px, -16px) rotate(4deg); } }
+@keyframes icon-drift-2 { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-14px, 12px) rotate(-3deg); } }
+@keyframes icon-drift-3 { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(8px, 14px) rotate(3deg); } }
+@keyframes icon-drift-4 { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-10px, -10px) rotate(-4deg); } }
+@keyframes icon-drift-5 { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(12px, -8px) rotate(2deg); } }
+@keyframes icon-drift-6 { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-8px, 10px) rotate(-2deg); } }
+
+/* ── Cursor trail glow — accent dot that trails the pointer inside the hero.
+   The real system cursor stays visible; this only adds a following glow. ── */
+.cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: hsl(var(--accent) / 0.5);
+  box-shadow: 0 0 20px 4px hsl(var(--accent) / 0.3);
+  pointer-events: none;
+  z-index: 40;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cursor-trail.is-visible {
+  opacity: 1;
+}
+
+/* Respect reduced-motion preference (WCAG 2.2.2) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-marquee {
+    animation: none !important;
+  }
+
+  .cursor-trail {
+    display: none !important;
+  }
+}
